@@ -12,6 +12,9 @@ pipeline {
                     } else if (env.BRANCH_NAME == 'main') {
                         echo 'Branch main detected! Launching Pre-Prod Pipeline...'
                         preProdPipeline()
+                    } else if (env.BRANCH_NAME =~ /^v\d+\.\d+\.\d+$/) {
+                        echo "Release tag detected: ${env.BRANCH_NAME}! Launching Prod Pipeline..."
+                        prodPipeline()
                     } else {
                         echo "Other branch detected: ${env.BRANCH_NAME}"
                     }
@@ -20,4 +23,3 @@ pipeline {
         }
     }
 }
-
