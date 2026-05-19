@@ -1,13 +1,23 @@
-
 @Library('my-shared-library') _
 
-
-script {
-    if (env.BRANCH_NAME == 'dev') {
-        devPipeline()
-    } else if (env.BRANCH_NAME == 'main') {
-        preProdPipeline()
-    } else {
-        echo "Other branch or tag detected: ${env.BRANCH_NAME}"
+pipeline {
+    agent any
+    stages {
+        stage('Trigger Branch Pipeline') {
+            steps {
+                script {
+                    if (env.BRANCH_NAME == 'dev') {
+                        echo 'Branch dev detected! Launching Dev Pipeline...'
+                        devPipeline()
+                    } else if (env.BRANCH_NAME == 'main') {
+                        echo 'Branch main detected! Launching Pre-Prod Pipeline...'
+                        preProdPipeline()
+                    } else {
+                        echo "Other branch detected: ${env.BRANCH_NAME}"
+                    }
+                }
+            }
+        }
     }
+}
 
